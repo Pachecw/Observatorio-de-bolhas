@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Observatório de Bolhas</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script defer src="/app.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside>
+            <div class="logo">◉ <span>OBSERVATÓRIO<br><small>DE BOLHAS</small></span></div>
+            <div class="nav active">▦ Visão geral</div>
+            <div class="nav">◷ Hábitos digitais</div>
+            <div class="nav">⚑ Alertas</div>
+            <div class="aside-foot">Privacidade em primeiro lugar<br>Coleta local e voluntária</div>
+        </aside>
+        <main>
+            <header>
+                <div>
+                    <div class="eyebrow">PAINEL DE CONSCIENTIZAÇÃO DIGITAL</div>
+                    <h1>Seu panorama de informação</h1>
+                    <p>Entenda como sua atenção se distribui entre temas e plataformas.</p>
+                </div>
+                <div class="filters" id="filters"><button data-days="1">Hoje</button><button data-days="7"
+                        class="selected">7 dias</button><button data-days="30">30 dias</button><button data-days="90">90
+                        dias</button></div>
+            </header>
+            <section class="auth" id="auth">
+                <div><strong>Conectar aos seus dados locais</strong>
+                    <p>A chave fica salva apenas nesta aba do navegador e é enviada ao servidor local para autenticação.
+                    </p>
+                </div><input type="password" id="token" placeholder="Chave de acesso (INGEST_TOKEN)"><button
+                    id="connect">Conectar</button>
+                <span id="auth-status" role="status"></span>
+            </section>
+            <div id="content" hidden>
+                <section class="stats">
+                    <div class="stat"><span>Tempo em vídeos</span><b id="watch">—</b><small>Tempo de visualização
+                            registrado</small></div>
+                    <div class="stat"><span>Cliques</span><b id="clicks">—</b><small>Interações monitoradas</small>
+                    </div>
+                    <div class="stat"><span>Pesquisas</span><b id="searches">—</b><small>Buscas por temas</small></div>
+                    <div class="stat"><span>Concentração temática</span><b id="concentration">—</b><small
+                            id="criterion">Por distribuição da atenção</small></div>
+                    <div class="stat">
+                        <span>Entropia normalizada</span>
+                        <b id="entropy">—</b>
+                        <small>0 a 1 por tempo de vídeo</small>
+                    </div>
+                </section>
+                <section class="twocol">
+                    <article class="panel">
+                        <div class="panel-title">
+                            <h2>Distribuição dos temas</h2><span>Índice de diversidade</span>
+                        </div>
+                        <div class="graph"><canvas id="categoriesChart"></canvas></div>
+                        <p class="muted">Comparação por tempo assistido ou, quando não disponível, pela quantidade de
+                            eventos.</p>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-title">
+                            <h2>Atividade ao longo do tempo</h2><span>Eventos/dia</span>
+                        </div>
+                        <div class="graph"><canvas id="timeChart"></canvas></div>
+                    </article>
+                </section>
+                <section class="twocol">
+                    <article class="panel">
+                        <div class="panel-title">
+                            <h2>Alertas e reflexões</h2><span>Leitura crítica</span>
+                        </div>
+                        <div id="alerts"></div>
+                        <div class="note">Esses sinais são aproximados: concentração de interesses não prova manipulação
+                            de recomendações nem bolha informacional.</div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-title">
+                            <h2>Plataformas mais acessadas</h2><span>Eventos registrados</span>
+                        </div>
+                        <div id="sites"></div>
+                    </article>
+                </section>
+                <section class="panel" aria-labelledby="videos-heading">
+                    <div class="panel-title">
+                        <h2 id="videos-heading">Vídeos assistidos</h2>
+                    </div>
+                    <p class="muted">
+                        Digite ou selecione uma categoria e salve. O painel recalcula os indicadores com a categoria
+                        corrigida.
+                    </p>
+                    <div id="video-list"></div>
+                    <p id="video-status" role="status"></p>
+                </section>
+
+                <template id="video-row">
+                    <div class="video-item">
+                        <div class="video-info"><strong></strong><small></small></div>
+                        <form class="video-form">
+                            <input name="categoria" list="category-options" maxlength="80" required autocomplete="off">
+                            <button type="submit">Salvar</button>
+                        </form>
+                    </div>
+                </template>
+
+                <datalist id="category-options">
+                    <option value="Política"></option>
+                    <option value="Tecnologia"></option>
+                    <option value="Saúde"></option>
+                    <option value="Educação"></option>
+                    <option value="Ciência"></option>
+                    <option value="Economia"></option>
+                    <option value="Entretenimento"></option>
+                    <option value="Esportes"></option>
+                    <option value="Games"></option>
+                    <option value="Outros"></option>
+                </datalist>
+                <section class="panel">
+                    <div class="panel-title">
+                        <h2>Seus dados e privacidade</h2><span>Controle total</span>
+                    </div>
+                    <p class="muted">Este protótipo registra apenas eventos de sites explicitamente permitidos pela
+                        extensão. Você pode pausá-la e apagar o histórico coletado.</p><button class="danger"
+                        id="clear">Apagar todos os dados coletados</button><span id="status" role="status"></span>
+                </section>
+            </div>
+            <footer>Observatório de Bolhas • Protótipo educativo • Sem diagnóstico de opinião política ou perfil pessoal
+            </footer>
+        </main>
+    </div>
+</body>
+
+</html>
